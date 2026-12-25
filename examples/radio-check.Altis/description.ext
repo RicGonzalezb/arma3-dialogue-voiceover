@@ -1,0 +1,16 @@
+class CfgSounds
+{
+    sounds[] = {};
+    class RadioCheck_Field
+    {
+        name = "";
+        sound[] = {"voice\field_check.ogg", 1, 1, 30};
+        titles[] = {};
+    };
+    class RadioCheck_Station
+    {
+        name = "";
+        sound[] = {"voice\station_reply.ogg", 1, 1};
+        titles[] = {};
+    };
+};
