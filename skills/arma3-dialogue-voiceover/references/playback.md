@@ -24,6 +24,14 @@ if (hasInterface) then {
 
 Use `say3D` for a local conversation and a suitable listener or radio channel for remote dialogue. `playSound` can play the same class non-positionally on a listener, but does not add radio filtering. For multiplayer, place playback and captions on intended clients exactly once and review JIP behavior. Preserve an existing radio or conversation system if it already handles this routing.
 
+## Near voice and distant radio
+
+For an unspecified new setup, give each cue two CfgSounds classes. Export a dry positional clip and a radio-filtered copy of the same performance. Preserve sample alignment, leading silence, and duration so a switch can continue at the same offset. Use [play_adaptive.sqf](../assets/play_adaptive.sqf) as a client-side template. It plays spatially within 8 m, switches to the radio copy beyond 12 m, and keeps the current route inside the gap. The gap prevents rapid switching when the listener hovers around the boundary. Tune these distances for the scene and retain a local-only or radio-only route where the narrative calls for it.
+
+The template uses the engine's sound-object handles to stop the previous route and resumes at the elapsed offset on the other. This is a timed handoff, not a crossfade or an engine radio protocol. Both routes use the speech mixer. Give the radio copy its character in the asset, for example with a modest 300 Hz–3.4 kHz band-pass, and recheck its level after filtering.
+
+In Arma, test both directions while a long line is playing. Check for a skipped or repeated syllable, level jump, and duplicated captions. Also test the initial route from the position the player normally stands. For multiplayer, run one copy per intended listening client and test reconnect behavior separately.
+
 When packing a campaign addon, confirm the episode's `description.ext` and each final OGG appear at the expected paths inside the PBO. A missing-file message in the RPT identifies the path Arma actually attempted. If it contains the mission path twice, correct the sound entry and repack. If the entry is absent, check packer inclusion rules for OGG and the selected source directory. Restart the mission so previously fired triggers run again.
 
 ## Timing and validation
