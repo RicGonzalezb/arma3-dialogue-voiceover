@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.pbo
+*.wav
+*.dat
+*.ogg
+dialogue.json
+.sound-transfer.json

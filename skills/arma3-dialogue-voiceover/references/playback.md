@@ -26,6 +26,21 @@ Use `say3D` for a local conversation and a suitable listener or radio channel fo
 
 When packing a campaign addon, confirm the episode's `description.ext` and each final OGG appear at the expected paths inside the PBO. A missing-file message in the RPT identifies the path Arma actually attempted. If it contains the mission path twice, correct the sound entry and repack. If the entry is absent, check packer inclusion rules for OGG and the selected source directory. Restart the mission so previously fired triggers run again.
 
+## Timing and validation
+
+For a linear scene that needs to keep its original delays, schedule each new start at the later of the original delay or the preceding line's new start plus its exported duration and a natural pause. Treat conditional branches and simultaneous channels independently. Move dependent music or end cues only if they need to follow the updated dialogue. Compare final cue offsets and retain a small scheduling margin for the engine.
+
+For example, a line at 10 s that runs for 6.2 s with a 0.4 s pause means its reply can start at 16.6 s or later. If the original reply was scheduled at 15 s, move it to 16.6 s. If the original was at 18 s, keep it there.
+
+Optional FFmpeg commands for a first clip:
+
+```sh
+ffmpeg -n -i input.wav -ac 1 -ar 44100 -c:a libvorbis -q:a 5 cue_001.ogg
+ffprobe -v error -show_entries stream=codec_name,channels:format=duration -of json cue_001.ogg
+```
+
+Check the unpacked tree and the actual PBO, since a file can be present in one and absent in the other. On Windows, the Arma RPT is normally in `%LOCALAPPDATA%\Arma 3` unless the launch setup uses another profile or log location. Correlate the latest game session's loaded addon and mission with the cue that failed.
+
 - [Bohemia: CfgSounds](https://community.bistudio.com/wiki/Arma_3:_Sound:_CfgSounds)
 - [Bohemia: say3D](https://community.bistudio.com/wiki/say3D)
 - [Bohemia: playSound](https://community.bistudio.com/wiki/playSound)

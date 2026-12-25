@@ -1,6 +1,14 @@
 # Arma 3 Dialogue Voiceover
 
-A reusable Codex skill and standalone dialogue scanner for Arma 3 mission makers. The workflow covers finding dialogue, casting voices, timing clips, attaching audio to existing scenes, and verifying packed missions. It works with standalone mission source and campaign addons. Use your own recordings or any authorized voice workflow.
+A reusable Codex skill and standalone dialogue scanner for Arma 3 mission makers. It covers finding dialogue, casting voices, timing clips, attaching audio to existing scenes, and verifying packed missions. It works with editable standalone missions and campaign addons. Use your own recordings or any authorized voice workflow.
+
+| Resource | What it covers |
+| --- | --- |
+| [Codex skill](skills/arma3-dialogue-voiceover/SKILL.md) | Inventory, casting, integration, and verification workflow |
+| [Saving generated audio](skills/arma3-dialogue-voiceover/references/audio-transfer.md) | Distinguish generation, download, network isolation, and a failed local write |
+| [Playback and PBO checks](skills/arma3-dialogue-voiceover/references/playback.md) | Relative paths, local and radio playback, timing, and silent-dialogue diagnosis |
+| [Field notes from a real campaign](docs/campaign-field-notes.md) | What failed in practice and what fixed it |
+| [Fictional radio check](examples/radio-check.Altis/README.md) | A local line followed by a remote reply |
 
 ## Install the skill
 
@@ -18,8 +26,14 @@ python skills/arma3-dialogue-voiceover/scripts/scan_dialogue.py path/to/source >
 
 It records source paths, line numbers, command names, and the SQF expressions that identify dialogue. It flags text SQM files it cannot read as text. Review custom dialogue systems and dynamically computed or localized lines manually.
 
-## Example and engine test
+## Before recording the whole mission
 
-[Radio check](examples/radio-check.Altis/README.md) is a fictional example of local and remote lines. Keep real missions, PBOs, source recordings, and generated voices in your own project.
+Take one line all the way from generation through playback in a fresh Arma launch. Confirm the original audio is on disk, the final OGG decodes, the PBO contains it, and the correct character can be heard. This catches the two failures that held up the first campaign rollout: a finished render that the local helper could not download, and a packed OGG that Arma looked for at the wrong path.
 
 After packing your mission, start it from the beginning. Verify the first lines, speaker position or radio playback, and the final transition. If only captions appear, check the Arma RPT for the exact lookup path.
+
+## Contributing
+
+Report failures with the Arma version, packer, mission or addon layout, relevant playback command, and a short sanitized RPT excerpt. For scanner gaps, include the smallest SQM or SQF snippet that reproduces the issue. Keep signed download links, account identifiers, proprietary mission files, and recordings out of issues and pull requests.
+
+Run `python -m unittest discover -s tests` before changing the scanner. The scanner and fictional examples are distributed under the [MIT License](LICENSE). Bohemia Interactive's game and third-party assets retain their own terms.
