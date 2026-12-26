@@ -17,6 +17,24 @@ If the mission maker requests twice the audio amplitude, add approximately 6 dB 
 
 For a project with a loudness floor, use `--minimum-lufs` and keep the value with the project settings. Give a quiet take an exception only when the cue sheet explicitly calls for a whisper or subdued delivery. `--allow-quiet` accepts one relative filename per use. Apply it to both exports of the cue if applicable. Do not infer whispers from a low source level or from punctuation. Quiet exceptions still have to pass the peak, silence, and decode checks.
 
+## Voice gate
+
+For Sudetenland, the mission maker requested adult male voices for all roles. A female-sounding or childlike take in that campaign is a blocking defect, including short replies and interjections. Other projects may have different casts, so follow their explicit requirements.
+
+- For Sudetenland, cast only adult male voices. When cloning is authorized, use an approved adult male line as the reference.
+- Check every finished cue, not just the cast sheet: a synthetic take can drift from its reference. Listen to it; a median pitch above about 180 Hz is a useful flag for review, not proof either way.
+- Regenerate a rejected take. If no acceptable take is available, keep the line caption-only.
+
+## Local speech synthesis fallback
+
+When a local model is explicitly selected and authorized, one option is [Pocket TTS](https://github.com/kyutai-labs/pocket-tts) by Kyutai, which clones a voice from a reference recording. Use only reference audio you are allowed to clone, and check the model's license and credit requirement before publishing. Do not switch models or reword blocked content to bypass a provider's block.
+
+- It takes no acting direction, so delivery depends on the reference and the text.
+- Very short reference audio (about 2 s) is likely to give a weaker clone. Prefer a longer, clean sample.
+- Foreign names may need phonetic respelling in the synthesis input, for example `Zhishka` for `Žižka`. Keep the original spelling in captions and in the cue sheet.
+- Render several takes per cue and rank them by transcribing each with speech recognition. Ranking does not guarantee a clean result: list the cues that still transcribe badly and listen to them.
+- Save transcripts after each cue, so an interrupted batch does not lose its review data.
+
 ## Direct the actor before adjusting the mix
 
 Assign every cue a delivery note from its function in the scene. Ask who hears it, what just happened, whether the character needs to carry over noise, which word must land, and how the next person responds. Put directions in the speech tool's direction field or bracketed cues, leaving spoken wording intact. Use the same cast unless the role changes. Record radio performances dry and add the channel sound afterward.

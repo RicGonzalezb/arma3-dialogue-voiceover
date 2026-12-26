@@ -61,6 +61,10 @@ ffprobe -v error -show_entries stream=codec_name,channels:format=duration -of js
 
 Check the unpacked tree and the actual PBO, since a file can be present in one and absent in the other. On Windows, the Arma RPT is normally in `%LOCALAPPDATA%\Arma 3` unless the launch setup uses another profile or log location. Correlate the latest game session's loaded addon and mission with the cue that failed.
 
+## Lines inside actions
+
+Dialogue can live in a hold action's or other interaction's expression, such as a `value = "..."` entry in SQM, not only in a trigger's `onActivation`. Inventory both ends: the line at action start and the line at completion. When the same expression changes game state, for example `setDamage`, follow what that change fires. A completion line can still be playing when a trigger chain started by its own state change begins. Compare the clip duration with the first delay of that chain and push the whole chain if needed, keeping its internal spacing. Check separately what happens when a player runs two actions back to back.
+
 ## Captions and lip sync
 
 Native `kbTell` captions and Eden `sideChat` can present names differently. To preserve the original colored side chat, keep the actor's `sideChat` and issue one native playback call at the same cue. Set the sentence's `text = "";` in the `.bikb` to suppress the extra built-in caption. Keep the full caption in SQM or in the original localization source, and verify in game that only one line is displayed.
