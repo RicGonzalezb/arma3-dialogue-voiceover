@@ -25,7 +25,7 @@ Requires Python 3.10+ and no packages. The scanner only reads source and writes 
 python skills/arma3-dialogue-voiceover/scripts/scan_dialogue.py path/to/source > dialogue.json
 ```
 
-It records source paths, line numbers, command names, and the SQF expressions that identify dialogue. It flags text SQM files it cannot read as text. Review custom dialogue systems and dynamically computed or localized lines manually.
+It records source paths, line numbers, command names, and the SQF expressions that identify dialogue. It also inventories literal captions and audio references in native `.bikb` sentence definitions. It flags SQM files it cannot read as text. Review custom dialogue systems and dynamically computed or localized lines manually.
 
 ## Before recording the whole mission
 

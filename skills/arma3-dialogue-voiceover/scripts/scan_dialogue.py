@@ -56,12 +56,45 @@ def sqf_cues(text, first_line):
         }
 
 
+def bikb_cues(text):
+    """Read literal subtitle and audio references in conversation definitions."""
+    parts = tokens(text)
+    scopes = []
+    for index, token in enumerate(parts):
+        value = token[0].lower()
+        if value == "{":
+            head = parts[index - 2:index]
+            name = head[1][0] if len(head) == 2 and head[0][0].lower() == "class" else None
+            if name and scopes and scopes[-1][0] == "sentences":
+                scopes.append((name.lower(), {"line": 1 + text.count("\n", 0, head[0].start()),
+                                              "command": "sentence", "speaker": None,
+                                              "sentence": name, "text": None, "audio": []}))
+            else:
+                scopes.append((name.lower() if name else None, None))
+        elif value == "}" and scopes:
+            _, record = scopes.pop()
+            if record is not None:
+                yield record
+        elif scopes and scopes[-1][1] is not None:
+            record = scopes[-1][1]
+            if value == "text" and index + 2 < len(parts):
+                equal, literal = parts[index + 1:index + 3]
+                if equal[0] == "=" and literal.lastgroup == "string":
+                    record["text"] = unquote(literal[0])
+            elif value == "speech" and [p[0] for p in parts[index + 1:index + 5]] == ["[", "]", "=", "{"]:
+                for element in parts[index + 5:]:
+                    if element[0] == "}":
+                        break
+                    if element.lastgroup == "string":
+                        record["audio"].append(unquote(element[0]))
+
+
 def scan(root):
     cues, skipped = [], []
     files = sorted(root.rglob("*")) if root.is_dir() else [root]
     for path in files:
         suffix = path.suffix.lower()
-        if suffix not in {".sqf", ".sqm"} or not path.is_file():
+        if suffix not in {".sqf", ".sqm", ".bikb"} or not path.is_file():
             continue
         label = path.relative_to(root).as_posix() if root.is_dir() else path.name
         try:
@@ -73,6 +106,8 @@ def scan(root):
             continue
         if suffix == ".sqf":
             found = sqf_cues(text, 1)
+        elif suffix == ".bikb":
+            found = bikb_cues(text)
         else:
             found = (
                 cue

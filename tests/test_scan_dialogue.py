@@ -13,9 +13,20 @@ SPEC.loader.exec_module(scan_dialogue)
 
 class ScannerTests(unittest.TestCase):
     def test_fictional_example(self):
-        result = scan_dialogue.scan(ROOT / "examples")
+        result = scan_dialogue.scan(ROOT / "examples/radio-check.Altis/radio_check.sqf")
         self.assertEqual(result["skipped"], [])
         self.assertEqual([cue["speaker"] for cue in result["cues"]], ["fieldTech", "stationTech"])
+
+    def test_native_example_preserves_both_cue_calls(self):
+        scene = ROOT / "examples/radio-check.Altis"
+        result = scan_dialogue.scan(scene / "native_check.sqf")
+        self.assertEqual([cue["command"] for cue in result["cues"]], ["kbtell", "kbtell"])
+        self.assertTrue(all(cue["speaker"] == "stationTech" for cue in result["cues"]))
+        definitions = scan_dialogue.scan(scene / "native_check.bikb")["cues"]
+        self.assertEqual(len(definitions), 1)
+        self.assertEqual(definitions[0]["sentence"], "Check")
+        self.assertEqual(definitions[0]["text"], "Loud and clear. Your signal is steady.")
+        self.assertEqual(definitions[0]["audio"], [r"\voice\station_reply.ogg"])
 
     def test_eden_trigger_quoting_and_original_action(self):
         with TemporaryDirectory() as folder:

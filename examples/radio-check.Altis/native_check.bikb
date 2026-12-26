@@ -1,0 +1,13 @@
+class Sentences
+{
+    class Check
+    {
+        text = "Loud and clear. Your signal is steady.";
+        speech[] = {"\voice\station_reply.ogg"};
+        class Arguments {};
+    };
+};
+class Arguments {};
+class Special {};
+startWithVocal[] = {};
+startWithConsonant[] = {};

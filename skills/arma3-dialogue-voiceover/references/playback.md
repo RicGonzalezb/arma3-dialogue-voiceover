@@ -36,6 +36,14 @@ For a stock-style conversation, first inspect any existing [CfgSentences and kbT
 
 In Arma, test both directions while a long line is playing. Check for a skipped or repeated syllable, level jump, and duplicated captions. Also test the initial route from the position the player normally stands. For multiplayer, run one copy per intended listening client and test reconnect behavior separately.
 
+## Speaker binding
+
+An Eden display name is a label, not the speaking object's identity. Two units can share a visible name while one is standing beside the player and the other is across the map. A caption may still look right when the wrong unit was passed to the command. Verify both the speaker and the receiver against the scene, including the alternate receiver when team switch makes the player the speaking unit.
+
+For each reused name, check the SQM unit variable and entity ID, spawn position, side, group, playable status, and any waypoints, vehicle assignments, or scripted repositioning before the cue. Compare candidates with the actual trigger location. A distant radio operator can be intentional. A nearby civilian might have no variable because the old text-only implementation used a proxy. Give the actual actor a unique mission variable when needed and preserve the proxy for any other callers.
+
+When audio stays on radio while the player is near the visible actor, log the cue ID, the speaker variable or identifier, and the distance from the real listener when that cue starts. Compare that number with the scene before adjusting mixer levels or forcing a channel. Fix the object reference and rerun the cue. One start log is enough for this check.
+
 When packing a campaign addon, confirm the episode's `description.ext` and each final OGG appear at the expected paths inside the PBO. A missing-file message in the RPT identifies the path Arma actually attempted. If it contains the mission path twice, correct the sound entry and repack. If the entry is absent, check packer inclusion rules for OGG and the selected source directory. Restart the mission so previously fired triggers run again.
 
 ## Timing and validation
