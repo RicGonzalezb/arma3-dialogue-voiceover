@@ -1,10 +1,10 @@
 # Arma 3 Dialogue Voiceover
 
-A reusable Codex skill and standalone dialogue scanner for Arma 3 mission makers. It covers finding dialogue, casting voices, timing clips, attaching audio to existing scenes, and verifying packed missions. It works with editable standalone missions and campaign addons. Use your own recordings or any authorized voice workflow.
+A platform-independent workflow, reusable agent skill, and standalone dialogue scanner for Arma 3 mission makers. It covers finding dialogue, casting voices, timing clips, attaching audio to existing scenes, and verifying packed missions. It works with editable standalone missions and campaign addons. Use your own recordings or any authorized voice workflow.
 
 | Resource | What it covers |
 | --- | --- |
-| [Codex skill](skills/arma3-dialogue-voiceover/SKILL.md) | Inventory, casting, integration, and verification workflow |
+| [Reusable workflow and agent skill](skills/arma3-dialogue-voiceover/SKILL.md) | Inventory, casting, integration, and verification workflow |
 | [Saving generated audio](skills/arma3-dialogue-voiceover/references/audio-transfer.md) | Distinguish generation, download, network isolation, and a failed local write |
 | [Speech tools and policy](docs/speech-tools.md) | Sound tools used in the pilot, voice continuity, and safe handling of unavailable or blocked requests |
 | [Playback and PBO checks](skills/arma3-dialogue-voiceover/references/playback.md) | Relative paths, local and radio playback, timing, and silent-dialogue diagnosis |
@@ -12,13 +12,17 @@ A reusable Codex skill and standalone dialogue scanner for Arma 3 mission makers
 | [Field notes from a real campaign](docs/campaign-field-notes.md) | What failed in practice and what fixed it |
 | [Fictional radio check](examples/radio-check.Altis/README.md) | A local line followed by a remote reply |
 
-## Install the skill
+## Use the workflow
 
-Copy the folder `skills/arma3-dialogue-voiceover` to your Codex skills directory (normally `~/.codex/skills`), then reload Codex. Invoke `$arma3-dialogue-voiceover` with the folder containing your editable mission or campaign.
+The methodology is independent of any AI assistant, speech provider, or agent runtime. Follow the [workflow](skills/arma3-dialogue-voiceover/SKILL.md) manually, or give it to an AI assistant with access to your editable mission or campaign and the supporting files. Agents need suitable file access, script execution, and authorized audio tools or recordings to complete the relevant stages. Verify these capabilities before starting; access to the instructions alone does not grant them.
+
+For agents supporting installable skills, register the `skills/arma3-dialogue-voiceover` folder according to the host's instructions. For example, in Codex, copy it to the skills directory (normally `~/.codex/skills`), reload Codex, and invoke `$arma3-dialogue-voiceover`. This is an optional integration, not a requirement.
+
+Example task for any capable assistant:
 
 > Inventory the dialogue in this Arma 3 campaign. Start with the first episode. Keep the existing English captions and preserve the trigger logic. Use spatial sound for in-person conversations.
 
-## Scan source without Codex
+## Run the standalone scanner
 
 Requires Python 3.10+ and no packages. The scanner only reads source and writes JSON to standard output.
 
