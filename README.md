@@ -5,7 +5,7 @@ A platform-independent workflow, reusable agent skill, and standalone dialogue s
 | Resource | What it covers |
 | --- | --- |
 | [Reusable workflow and agent skill](skills/arma3-dialogue-voiceover/SKILL.md) | Inventory, casting, integration, and verification workflow |
-| [Saving generated audio](skills/arma3-dialogue-voiceover/references/audio-transfer.md) | Distinguish generation, download, network isolation, and a failed local write |
+| [Saving generated audio](skills/arma3-dialogue-voiceover/references/audio-transfer.md) | Diagnose transfer failures and recover completed takes and expired links |
 | [Speech tools and policy](docs/speech-tools.md) | Sound tools used in the pilot, voice continuity, and safe handling of unavailable or blocked requests |
 | [Playback and PBO checks](skills/arma3-dialogue-voiceover/references/playback.md) | Relative paths, local and radio playback, timing, and silent-dialogue diagnosis |
 | [Mix and performance](skills/arma3-dialogue-voiceover/references/mix-and-performance.md) | Reference-based loudness audit, in-game listening, and acting direction for orders and warnings |

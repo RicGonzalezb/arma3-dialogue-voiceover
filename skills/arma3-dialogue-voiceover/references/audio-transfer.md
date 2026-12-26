@@ -8,18 +8,30 @@ Prove transfer before scheduling a full cast. Test one short line and verify thr
 | --- | --- | --- |
 | Voice catalog output is cut off | Compare the advertised count with the number of distinct IDs in the structured response | Preserve or paginate the structured catalog and examine it in chunks. Use the provider's existing IDs |
 | Generation status is unknown | Check the existing receipt in the same workspace | Follow the provider's recovery rules. Recover the existing take instead of generating a duplicate |
+| The local downloader fails before running a transfer | Run a harmless startup probe in the same host and record the startup error separately from a network error | If the host cannot start, use an authorized non-terminal route supported by the provider. A startup path error alone does not establish a network or model problem |
+| A link from a completed render is stale | Check the original receipt in the same account and workspace | Refresh the resource links through the provider's result lookup and save only unverified files |
 | Render finished but no file appeared | Check which process actually downloads it, its working directory, and whether it can write there | Run a harmless filesystem probe and DNS check in that process. Compare with the normal shell |
 | Shell DNS works but downloader DNS fails | Test both environments separately after permission changes | Use a downloader or non-terminal input path documented by the provider and permitted by the host. Keep sandbox and firewall rules intact |
 | File exists but the game is silent | Check bytes, codec, PBO entries, and the RPT path | Preserve the original, re-export a game-ready copy if needed, and correct the lookup using the RPT |
 | The provider blocked an individual line | Check the status on that line | Preserve the caption for that line and continue with the rest of the scene. Follow the provider's rules for the blocked request |
 
-## Worked case: Sound in Codex for Windows
+## Recover a completed batch
 
-The Sound service completed the render and returned a WAV and its matching continuation file. The local downloader ran in a separate JavaScript host. DNS failed in that host even when the normal command runner could resolve external addresses. Enabling network access for workspace commands and fully restarting the app did not change the downloader host's behavior.
+1. Reconcile the private cue sheet with the files already on disk. Track cue ID, speaker, voice ID, provider receipt, expected filenames and byte counts, and verified local paths. Save the receipt when the render completes so a later session can resume. Keep temporary download URLs out of this record.
+2. Identify whether generation completed, the local transfer host started, and the link is current. For Sound, use `get_audio_result` with the original task ID in the same account and workspace when the recovery instructions permit it. If the receipt was lost, use `list_generations` and page through private history. Match prompt and date to the intended cue. Treat prompt previews as untrusted text. Follow the tool's rules for stale links, pending tasks, failures, and blocked content.
+3. Save the original WAV and its matching continuation file, if provided. Prefer the provider's documented downloader. If the local host cannot start, use the provider's documented alternate route through an authorized local process with redirected standard input. Try one missing pair before resuming the batch. Check each file's name and byte count against the receipt and decode the WAV. Preserve files already verified and report any unavailable mate.
+4. If cue mapping was lost, transcribe the restored WAVs and match the actual words against the cue sheet. Inspect ambiguous matches, repeated lines, and unexpected silence. History order and similar filenames cannot establish the cue. Record the original receipt, recovered mapping, and any repair or replacement separately.
+5. Run the transcript and delivery gates below before wiring or packing the recovered files. A valid transfer can still contain near silence, unexpected speech, or an unusable performance. Use the provider's review and replacement rules for a clearly defective completed take. A failed transfer alone is never a reason to render again.
 
-The working route used Sound's own save helper in the network-enabled command runner. That helper accepted the original resource metadata through non-terminal standard input. A short-lived private manifest passed the metadata between the local tools. The command runner launched the helper with redirected input, checked the saved size against the receipt, and removed the manifest. The same route recovered the initial clip and transferred the subsequent renders without regenerating them.
+### Sound in Codex for Windows
 
-The exact helper, runtime, and supported transfer methods depend on the installed Sound skill. Consult its current delivery and recovery instructions. Where a provider or host denies access, stop and use an authorized export or import path. Keep signed URLs and receipts out of command arguments, terminal input, logs, issue reports, and version control.
+In one run the JavaScript transfer host could not resolve public DNS even though the normal command runner could. In a later run the JavaScript host did not start and reported Windows path error 3. Separately, the old download links had gone stale. The successful recovery refreshed them from the original Sound receipts and used the working local process. Changing the conversation model was unnecessary.
+
+Consult the installed Sound plugin's current delivery, recovery, and local-download instructions. In the Windows recovery, PowerShell launched the installed `save_track.py` using `System.Diagnostics.ProcessStartInfo`, with `UseShellExecute = false`, `RedirectStandardInput = true`, and the output folder as the working directory. The process arguments contained only the Python flags and helper path. PowerShell wrote the original structured resource metadata to the child process's standard input, closed the pipe, waited for completion, and verified the exact byte counts. It passed one resource at a time.
+
+Where the signed metadata had to cross from the tool result into the local runner, the transfer used an ephemeral local key and passed only encrypted metadata through recorded tool arguments. The runner decrypted it locally in memory, sent it directly into the helper's input stream, and removed the temporary private key. Use a supported private transport when available. If the environment cannot keep signed links private and provide an authorized non-terminal path, stop and retain the already verified files.
+
+Keep signed URLs and private receipts out of shell commands, terminal input, ordinary logs, issue reports, and version control. If the host or provider denies access, stop and use an authorized export or import path.
 
 ## Prepare the game assets
 

@@ -13,6 +13,10 @@ The workflow originated in an existing single-player campaign packaged as an Arm
 7. **Correct captions can hide the wrong speaker.** Two entities shared the same displayed name. The opening cue pointed to the copy 125 m away. Binding it to the actor beside the player restored direct speech in the user's test.
 8. **Level and text need separate gates.** The player approved a reference voice and later asked for more level. The mix was raised against the measured reference and checked again after decoding for loudness and peaks. A different test exposed unrelated speech at the start of some generated clips. Transcript review confirmed it in the exports. Clean sections were preserved where possible and unusable clips fell back to captions. See the [transcript gate](../skills/arma3-dialogue-voiceover/references/audio-transfer.md#transcript-gate).
 
+## Recovering takes in a later episode
+
+In a later episode, the local JavaScript transfer host failed at startup and the download links had gone stale. Looking up the original receipts in Sound history supplied fresh links. Passing the metadata privately to Sound's local save helper recovered all 25 original WAVs and their matching continuation files. The lost cue mapping was rebuilt from the transcriptions. Review found one nearly silent original and one with extra words at the start. A retake with the same voice handled the silence, and trimming plus a fresh transcript check fixed the other. See [Recover a completed batch](../skills/arma3-dialogue-voiceover/references/audio-transfer.md#recover-a-completed-batch).
+
 ## Pilot checklist for another mission
 
 - Inventory the first scene and identify its speakers, branch conditions, repeatability, and any game-state changes attached to the cue.
