@@ -1,0 +1,36 @@
+import importlib.util
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+
+PATH = Path(__file__).resolve().parents[1] / "skills/arma3-dialogue-voiceover/scripts/audit_delivery.py"
+SPEC = importlib.util.spec_from_file_location("audit_delivery", PATH)
+audit = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(audit)
+
+
+class DeliveryTests(unittest.TestCase):
+    def test_reports_deliberate_caption_and_missing_asset_separately(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "ready.ogg").write_bytes(b"OggS")
+            (root / "ready.lip").write_text("0.000, 0\n0.520, -1\n")
+            report = audit.report_delivery(root, [
+                {"id": "one", "status": "voiced", "audio": "ready.ogg"},
+                {"id": "two", "status": "caption-only", "reason": "Rejected take"},
+                {"id": "three", "status": "voiced", "audio": "absent.ogg"},
+                {"id": "four", "status": "excluded", "reason": "Disabled duplicate"},
+            ], require_lips=True)
+            self.assertEqual([x["id"] for x in report["voiced"]], ["one"])
+            self.assertEqual([x["id"] for x in report["caption_only"]], ["two"])
+            self.assertEqual([x["id"] for x in report["excluded"]], ["four"])
+            self.assertIn("missing OGG", report["errors"][0]["error"])
+
+    def test_rejects_unexplained_caption_and_out_of_scope_path(self):
+        with TemporaryDirectory() as folder:
+            report = audit.report_delivery(Path(folder), [
+                {"id": "one", "status": "caption-only"},
+                {"id": "two", "status": "voiced", "audio": "../outside.ogg"},
+            ])
+            self.assertEqual(len(report["errors"]), 2)

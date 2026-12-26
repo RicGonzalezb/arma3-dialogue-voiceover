@@ -41,3 +41,16 @@ Keep the original for diagnosis. Trim an isolated insertion only if the remainin
 Keep a cast sheet that links each character to a stable provider voice and one or more approved reference clips. Record the voice selection used for each take. A matching identifier is necessary for continuity with the original cast, but does not guarantee that the generated performance has the same timbre.
 
 Compare retakes and short replies against a longer approved line from the same character. Include isolated interjections in review, since a clean transcript can still be spoken by an audibly different voice. If a short take drifts, try recording it in context with another line for that character, then cut and verify the intended reply. Where you can measure pitch or use a speaker comparison tool, use it to flag differences for listening; matching pitch alone cannot establish identity. If listening is unavailable, report that voice continuity remains unverified.
+
+## Delivery coverage
+
+Before packing, reconcile the full cue inventory against the final assets, including intentionally caption-only lines. Keep a JSON array with one row per cue. Use `voiced` with a mission-relative OGG path, `caption-only` with the actual reason, or `excluded` with the reason the cue is outside the planned playback (for example, an intentionally disabled duplicate).
+
+    [
+      {"id":"01","speaker":"Guide","text":"Are you ready?","status":"voiced","audio":"voice/line_01.ogg"},
+      {"id":"02","speaker":"Guide","text":"Follow me.","status":"caption-only","reason":"No clean take passed review"}
+    ]
+
+    python scripts/audit_delivery.py path/to/mission path/to/cue-manifest.json --require-lips
+
+Use `--require-lips` only where lip sync is part of the release check. Use `--require-complete` to fail if any in-scope cue remains caption-only. Share the cue IDs and reasons before the playtest when an incomplete pass is intentional. A missing-file RPT error points to playback or packaging; a caption-only cue that never calls audio is an asset coverage issue. This manifest check verifies the editable files, so separately validate cue wiring and actual PBO contents.
