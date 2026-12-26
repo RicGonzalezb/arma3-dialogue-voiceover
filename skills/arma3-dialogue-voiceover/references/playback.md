@@ -61,6 +61,16 @@ ffprobe -v error -show_entries stream=codec_name,channels:format=duration -of js
 
 Check the unpacked tree and the actual PBO, since a file can be present in one and absent in the other. On Windows, the Arma RPT is normally in `%LOCALAPPDATA%\Arma 3` unless the launch setup uses another profile or log location. Correlate the latest game session's loaded addon and mission with the cue that failed.
 
+## Captions and lip sync
+
+Native `kbTell` captions and Eden `sideChat` can present names differently. To preserve the original colored side chat, keep the actor's `sideChat` and issue one native playback call at the same cue. Set the sentence's `text = "";` in the `.bikb` to suppress the extra built-in caption. Keep the full caption in SQM or in the original localization source, and verify in game that only one line is displayed.
+
+Pair the final audio with a same-directory, same-base-name `.lip` file, for example `voice/line_261.ogg` and `voice/line_261.lip`. Use the exact audio the game plays after trimming, leveling, and any speech repair. Regenerate the sidecar when its source changes. Bohemia's [WaveToLip](https://community.bistudio.com/wiki/WaveToLip) takes mono 16-bit audio. If the official utility cannot run, [make_lips.py](../scripts/make_lips.py) accepts local FFmpeg and Rhubarb executables and converts Rhubarb mouth cues to Arma's viseme indices:
+
+    python scripts/make_lips.py path/to/voice path/to/lip-staging --rhubarb path/to/rhubarb
+
+The Rhubarb mapping is approximate. Inspect the sidecars before copying them beside the matching audio. Verify that the PBO includes the pairs, that every timeline starts in neutral and ends at the audio duration, and that the character's face animates when speaking locally. Check the modded headgear and any scripted animations in the actual scene. A present sidecar does not prove that every camera view or animation shows mouth movement. [Bohemia: .lip format](https://community.bistudio.com/wiki/Lip_File_Format)
+
 - [Bohemia: CfgSounds](https://community.bistudio.com/wiki/Arma_3:_Sound:_CfgSounds)
 - [Bohemia: say3D](https://community.bistudio.com/wiki/say3D)
 - [Bohemia: playSound](https://community.bistudio.com/wiki/playSound)

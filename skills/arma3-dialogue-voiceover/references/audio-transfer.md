@@ -35,3 +35,9 @@ The exact helper, runtime, and supported transfer methods depend on the installe
 Compare the start, middle, and end of every finished voice cue to the intended dialogue. Use an authorized transcription tool to flag additions, omissions, and substitutions. Listen to suspicious regions when possible, since names, accents, and acronyms can produce transcription errors. If the player hears an insertion and it is present in the exported OGG, investigate the render or assembly. The transcription tool transcribes the file and does not add words to playback.
 
 Keep the original for diagnosis. Trim an isolated insertion only if the remaining audio is usable. Follow provider limits when replacing a defective take. If a clean take is unavailable, retain the caption and exclude the rejected audio from the PBO. Recheck the repaired export and record the cue, time range, action, and whether the result was listened to or only transcribed.
+
+### Speaker consistency
+
+Keep a cast sheet that links each character to a stable provider voice and one or more approved reference clips. Record the voice selection used for each take. A matching identifier is necessary for continuity with the original cast, but does not guarantee that the generated performance has the same timbre.
+
+Compare retakes and short replies against a longer approved line from the same character. Include isolated interjections in review, since a clean transcript can still be spoken by an audibly different voice. If a short take drifts, try recording it in context with another line for that character, then cut and verify the intended reply. Where you can measure pitch or use a speaker comparison tool, use it to flag differences for listening; matching pitch alone cannot establish identity. If listening is unavailable, report that voice continuity remains unverified.
