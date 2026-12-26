@@ -27,3 +27,11 @@ The exact helper, runtime, and supported transfer methods depend on the installe
 - Verify the original opens and contains audible speech. Check delivery and pronunciation by listening when available, plus peak, silence, duration, and file size where useful.
 - Export a game copy as mono OGG Vorbis using your usual converter. Trim unnecessary leading silence and match dialogue levels across speakers. Measure duration from the exported file so timing and playback use the same asset.
 - Make sure the PBO contains the OGGs. The packed archive and the in-game RPT are the final checks before diagnosing the codec or voice tool again.
+
+## Transcript gate
+
+**Blocking alert: speech outside the script.** A generated take may contain unrelated words, apparent web addresses, repeated phrases, or reference speech before or during a valid line. A successful download and a passing loudness check do not detect this defect.
+
+Compare the start, middle, and end of every finished voice cue to the intended dialogue. Use an authorized transcription tool to flag additions, omissions, and substitutions. Listen to suspicious regions when possible, since names, accents, and acronyms can produce transcription errors. If the player hears an insertion and it is present in the exported OGG, investigate the render or assembly. The transcription tool transcribes the file and does not add words to playback.
+
+Keep the original for diagnosis. Trim an isolated insertion only if the remaining audio is usable. Follow provider limits when replacing a defective take. If a clean take is unavailable, retain the caption and exclude the rejected audio from the PBO. Recheck the repaired export and record the cue, time range, action, and whether the result was listened to or only transcribed.
