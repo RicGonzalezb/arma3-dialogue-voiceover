@@ -40,6 +40,14 @@ Keep the original for diagnosis. Trim an isolated insertion only if the remainin
 
 Keep a cast sheet that links each character to a stable provider voice and one or more approved reference clips. Record the voice selection used for each take. A matching identifier is necessary for continuity with the original cast, but does not guarantee that the generated performance has the same timbre.
 
+### Multi-mission projects and sessions
+
+Plan the cast across the whole campaign before rendering. Record a stable character identifier, provider and workspace, confirmed voice identifier, reference audio location, missions and scene aliases, and whether the voice was actually approved. Save a per-cue record connecting each export to the character, source voice, generation receipt and final asset. Keep private identifiers and continuation files in the project workspace, not in a public repository.
+
+Separate batches are acceptable when the provider supports a reusable voice identifier and it remains available in the same workspace. Reuse the original voice for that character in every batch, then compare each batch with the approved reference by ear. A single large batch does not itself guarantee consistency and may make corrections harder. If the provider does not offer reusable identities, validate a continuous character recording and split copies at natural boundaries, or obtain an authorized stable reference from the user. Do not silently claim a match based only on the same character name or measured pitch.
+
+When resuming after another person or tool worked on a mission, inspect their cast and per-cue records before extending the campaign. If an existing recording has no traceable voice identifier, preserve it, compare it against the established cast when listening is available, and flag the missing provenance. Do not assume an unknown take uses the prior voice.
+
 Compare retakes and short replies against a longer approved line from the same character. Include isolated interjections in review, since a clean transcript can still be spoken by an audibly different voice. If a short take drifts, try recording it in context with another line for that character, then cut and verify the intended reply. Where you can measure pitch or use a speaker comparison tool, use it to flag differences for listening; matching pitch alone cannot establish identity. If listening is unavailable, report that voice continuity remains unverified.
 
 ## Delivery coverage
