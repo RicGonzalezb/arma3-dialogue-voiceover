@@ -13,6 +13,10 @@ From the skill folder, with FFmpeg installed:
 
 The command writes JSON and exits nonzero if it finds a level, peak, silence, or decode problem. Use `--reference-lufs -19.5` when only the accepted clip's measurement is available. Check recordings by ear in Arma before calling the mix finished.
 
+If the mission maker requests twice the audio amplitude, add approximately 6 dB to the previous target. For a mix calibrated at −18 LUFS, the next target is about −12 LUFS. Double amplitude does not mean double perceived loudness. Apply compression or limiting as needed, then measure the decoded exports again so a gain change cannot introduce clipping unnoticed.
+
+For a project with a loudness floor, use `--minimum-lufs` and keep the value with the project settings. Give a quiet take an exception only when the cue sheet explicitly calls for a whisper or subdued delivery. `--allow-quiet` accepts one relative filename per use. Apply it to both exports of the cue if applicable. Do not infer whispers from a low source level or from punctuation. Quiet exceptions still have to pass the peak, silence, and decode checks.
+
 ## Direct the actor before adjusting the mix
 
 Assign every cue a delivery note from its function in the scene. Ask who hears it, what just happened, whether the character needs to carry over noise, which word must land, and how the next person responds. Put directions in the speech tool's direction field or bracketed cues, leaving spoken wording intact. Use the same cast unless the role changes. Record radio performances dry and add the channel sound afterward.
