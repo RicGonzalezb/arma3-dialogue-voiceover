@@ -46,7 +46,9 @@ Keep signed URLs and private receipts out of shell commands, terminal input, ord
 
 Compare the start, middle, and end of every finished voice cue to the intended dialogue. Use an authorized transcription tool to flag additions, omissions, and substitutions. Listen to suspicious regions when possible, since names, accents, and acronyms can produce transcription errors. If the player hears an insertion and it is present in the exported OGG, investigate the render or assembly. The transcription tool transcribes the file and does not add words to playback.
 
-Keep the original for diagnosis. Trim an isolated insertion only if the remaining audio is usable. Follow provider limits when replacing a defective take. If a clean take is unavailable, retain the caption and exclude the rejected audio from the PBO. Recheck the repaired export and record the cue, time range, action, and whether the result was listened to or only transcribed.
+Keep the original for diagnosis. Trim an isolated insertion only if the remaining audio is usable. If an edit cannot recover a clearly defective completed take, re-record the affected cue separately with the same approved voice and exact spoken text. Adjust pacing, articulate troublesome words or names, and leave room for the final syllable. Recheck the repaired export for words, voice, loudness, and unwanted effects. Replace its timing and lip-sync data where applicable. Record the cue, action, and whether the result was listened to or only transcribed.
+
+Treat a rejected take as `needs-repair` until it passes review or a concrete blocker prevents further correction. Work through the provider's authorized correction options before reporting a cue as caption-only. A provider block, unavailable approved voice or exhausted correction allowance can prevent another recording. Preserve the original caption and describe the specific blocker in those cases. If the blockage affects only some cues, deliver the verified work and label the exact remaining gaps.
 
 ### Speaker consistency
 
@@ -64,13 +66,13 @@ Compare retakes and short replies against a longer approved line from the same c
 
 ## Delivery coverage
 
-Before packing, reconcile the full cue inventory against the final assets, including intentionally caption-only lines. Keep a JSON array with one row per cue. Use `voiced` with a mission-relative OGG path, `caption-only` with the actual reason, or `excluded` with the reason the cue is outside the planned playback (for example, an intentionally disabled duplicate).
+Before packing, reconcile the full cue inventory against the final assets. Keep a JSON array with one row per cue. Use `voiced` with a mission-relative OGG path, `needs-repair` with the rejected take's defect, `caption-only` with the concrete blocker, or `excluded` with the reason the cue is outside the planned playback. `needs-repair` fails the audit even if an audio file is present.
 
     [
       {"id":"01","speaker":"Guide","text":"Are you ready?","status":"voiced","audio":"voice/line_01.ogg"},
-      {"id":"02","speaker":"Guide","text":"Follow me.","status":"caption-only","reason":"No clean take passed review"}
+      {"id":"02","speaker":"Guide","text":"Follow me.","status":"needs-repair","reason":"The recording drops the last word"}
     ]
 
     python scripts/audit_delivery.py path/to/mission path/to/cue-manifest.json --require-lips
 
-Use `--require-lips` only where lip sync is part of the release check. Use `--require-complete` to fail if any in-scope cue remains caption-only. Share the cue IDs and reasons before the playtest when an incomplete pass is intentional. A missing-file RPT error points to playback or packaging; a caption-only cue that never calls audio is an asset coverage issue. This manifest check verifies the editable files, so separately validate cue wiring and actual PBO contents.
+Use `--require-lips` where lip sync is part of the release check. Run with `--require-complete` before declaring a full dub. If a concrete blocker remains, share the affected cue IDs and reasons when delivering a partial build. A missing-file RPT error points to playback or packaging. This manifest check verifies the editable files, so separately validate cue wiring and actual PBO contents.

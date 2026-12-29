@@ -18,6 +18,11 @@ def report_delivery(mission, cues, require_lips=False):
             result["errors"].append({**entry, "error": "missing or duplicate cue ID"})
             continue
         seen.add(cue_id)
+        if status == "needs-repair":
+            reason = cue.get("reason", "").strip()
+            message = f"replacement or repair required: {reason}" if reason else "replacement or repair required"
+            result["errors"].append({**entry, "error": message})
+            continue
         if status in {"caption-only", "excluded"}:
             reason = cue.get("reason", "").strip()
             if reason:

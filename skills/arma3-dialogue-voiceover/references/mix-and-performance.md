@@ -23,7 +23,7 @@ For Sudetenland, the mission maker requested adult male voices for all roles. A 
 
 - For Sudetenland, cast only adult male voices. When cloning is authorized, use an approved adult male line as the reference.
 - Check every finished cue, not just the cast sheet: a synthetic take can drift from its reference. Listen to it; a median pitch above about 180 Hz is a useful flag for review, not proof either way.
-- Regenerate a rejected take. If no acceptable take is available, keep the line caption-only.
+- Re-record a rejected take as its own cue with the established voice, then check it against the original dialogue and the character's approved reference. Keep the cue in the [repair queue](audio-transfer.md#delivery-coverage) until the replacement passes or a concrete blocker prevents further work.
 
 ## Local speech synthesis fallback
 
@@ -49,6 +49,8 @@ Assign every cue a delivery note from its function in the scene. Ask who hears i
 | Shout or call across noise | Give the actor a real reason to project. Preserve consonants and breath without clipping |
 
 Review an order, a warning, and a normal line side by side before rendering a full mission. A shouted cue should still sound urgent after leveling; if it sounds like quiet speech played louder, change the performance direction. Keep force and timing distinct from gain.
+
+Render isolated interjections, whispered code words, and unfamiliar names as independently recoverable cues. Put pronunciation guidance in the provider's direction field and preserve the visible caption. When a very short cue is hard to validate, compare it with adjacent speech from the same actor and check the complete words on the isolated export.
 
 ## Dry audio for native routing
 

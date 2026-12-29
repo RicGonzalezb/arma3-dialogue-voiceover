@@ -34,3 +34,14 @@ class DeliveryTests(unittest.TestCase):
                 {"id": "two", "status": "voiced", "audio": "../outside.ogg"},
             ])
             self.assertEqual(len(report["errors"]), 2)
+
+    def test_rejected_take_blocks_delivery_even_if_ogg_exists(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "bad.ogg").write_bytes(b"OggS")
+            report = audit.report_delivery(root, [
+                {"id": "one", "status": "needs-repair", "audio": "bad.ogg", "reason": "Wrong words"},
+            ])
+            self.assertEqual(report["voiced"], [])
+            self.assertEqual(report["caption_only"], [])
+            self.assertEqual(report["errors"][0]["error"], "replacement or repair required: Wrong words")
