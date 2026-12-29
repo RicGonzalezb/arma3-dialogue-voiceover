@@ -50,6 +50,8 @@ Keep the original for diagnosis. Trim an isolated insertion only if the remainin
 
 Treat a rejected take as `needs-repair` until it passes review or a concrete blocker prevents further correction. Work through the provider's authorized correction options before reporting a cue as caption-only. A provider block, unavailable approved voice or exhausted correction allowance can prevent another recording. Preserve the original caption and describe the specific blocker in those cases. If the blockage affects only some cues, deliver the verified work and label the exact remaining gaps.
 
+Review recordings already saved for the affected cue before declaring it unavailable. If the mission maker approves a shorter spoken adaptation, a clean excerpt from a completed take can preserve the character's performance and the meaning of the line. Keep the caption as directed, record the actual spoken wording, and repeat the transcript, level, timing, and lip-sync checks on the edited export. Follow the provider's block instructions for any new submission.
+
 ### Speaker consistency
 
 Keep a cast sheet that links each character to a stable provider voice and one or more approved reference clips. Record the voice selection used for each take. A matching identifier is necessary for continuity with the original cast, but does not guarantee that the generated performance has the same timbre.
