@@ -69,6 +69,8 @@ Dialogue can live in a hold action's or other interaction's expression, such as 
 
 Native `kbTell` captions and Eden `sideChat` can present names differently. To preserve the original colored side chat, keep the actor's `sideChat` and issue one native playback call at the same cue. Set the sentence's `text = "";` in the `.bikb` to suppress the extra built-in caption. Keep the full caption in SQM or in the original localization source, and verify in game that only one line is displayed.
 
+For a cue displayed with `BIS_fnc_showSubtitle`, keep the original subtitle call and trigger the audio at that same point. The first argument is a display label. Resolve the actual actor or radio source before routing the voice. Preserve the original subtitle handle if the scene stores or waits for it. Review localized and dynamically generated arguments in their original scene. [Bohemia: BIS_fnc_showSubtitle](https://community.bohemia.net/wiki/BIS_fnc_showSubtitle)
+
 Pair the final audio with a same-directory, same-base-name `.lip` file, for example `voice/line_261.ogg` and `voice/line_261.lip`. Use the exact audio the game plays after trimming, leveling, and any speech repair. Regenerate the sidecar when its source changes. Bohemia's [WaveToLip](https://community.bistudio.com/wiki/WaveToLip) takes mono 16-bit audio. If the official utility cannot run, [make_lips.py](../scripts/make_lips.py) accepts local FFmpeg and Rhubarb executables and converts Rhubarb mouth cues to Arma's viseme indices:
 
     python scripts/make_lips.py path/to/voice path/to/lip-staging --rhubarb path/to/rhubarb

@@ -9,7 +9,7 @@ import sys
 
 
 COMMANDS = set("""
-    sidechat groupchat globalchat vehiclechat commandchat directsay customchat
+    sidechat groupchat globalchat vehiclechat commandchat directsay customchat systemchat
     sideradio groupradio globalradio vehicleradio customradio kbtell
     bis_fnc_showsubtitle bis_fnc_exp_camp_playsubtitles
 """.split())
@@ -31,6 +31,40 @@ def unquote(value):
     return value[1:-1].replace(quote * 2, quote)
 
 
+def subtitle_arguments(parts, function_index):
+    """Find the two expressions of an inline showSubtitle array."""
+    if function_index < 2 or parts[function_index - 1][0].lower() not in {"spawn", "call"}:
+        return None
+    end = function_index - 2
+    while end >= 0 and parts[end][0] == ")":
+        end -= 1
+    if end < 0 or parts[end][0] != "]":
+        return None
+    depth = 1
+    separator = None
+    for start in range(end - 1, -1, -1):
+        value = parts[start][0]
+        if value in {"]", ")", "}"}:
+            depth += 1
+        elif value in {"[", "(", "{"}:
+            depth -= 1
+            if depth == 0:
+                opening = start - (function_index - 2 - end)
+                if (value == "[" and opening >= 0 and separator is not None
+                        and all(part[0] == "(" for part in parts[opening:start])):
+                    return opening, parts[start + 1:separator], parts[separator + 1:end]
+                return None
+        elif value == "," and depth == 1:
+            if separator is not None:
+                return None
+            separator = start
+    return None
+
+
+def string_argument(parts):
+    return unquote(parts[0][0]) if len(parts) == 1 and parts[0].lastgroup == "string" else None
+
+
 def sqf_cues(text, first_line):
     parts = tokens(text)
     for index, command in enumerate(parts):
@@ -45,13 +79,23 @@ def sqf_cues(text, first_line):
             and (index + 2 == len(parts) or parts[index + 2][0] in {";", "}", ")", "]", ","})
         )
         left = max(text.rfind("\n", 0, command.start()), text.rfind(";", 0, command.start())) + 1
+        speaker = (previous[0] if not call and name != "systemchat" and previous
+                   and previous.lastgroup == "word" else None)
+        spoken_text = unquote(following[0]) if literal else None
+        if name == "bis_fnc_showsubtitle":
+            arguments = subtitle_arguments(parts, index)
+            if arguments is not None:
+                opening, display_name, subtitle = arguments
+                left = min(left, parts[opening].start())
+                speaker = string_argument(display_name)
+                spoken_text = string_argument(subtitle)
         right = re.search(r"[;\r\n]", text[command.end():])
         end = command.end() + right.start() if right else len(text)
         yield {
             "line": first_line + text.count("\n", 0, command.start()),
             "command": name,
-            "speaker": previous[0] if not call and previous and previous.lastgroup == "word" else None,
-            "text": unquote(following[0]) if literal else None,
+            "speaker": speaker,
+            "text": spoken_text,
             "source_excerpt": text[left:end].strip(),
         }
 

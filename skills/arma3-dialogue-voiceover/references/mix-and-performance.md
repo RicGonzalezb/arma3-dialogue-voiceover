@@ -37,7 +37,7 @@ When a local model is explicitly selected and authorized, one option is [Pocket 
 
 ## Direct the actor before adjusting the mix
 
-Assign every cue a delivery note from its function in the scene. Ask who hears it, what just happened, whether the character needs to carry over noise, which word must land, and how the next person responds. Put directions in the speech tool's direction field or bracketed cues, leaving spoken wording intact. Use the same cast unless the role changes. Record radio performances dry and add the channel sound afterward.
+Assign every cue a delivery note from its function in the scene. Ask who hears it, what just happened, whether the character needs to carry over noise, which word must land, and how the next person responds. Put directions in the speech tool's direction field or bracketed cues, leaving spoken wording intact. Use the same cast unless the role changes.
 
 | Cue function | Direction to try |
 | --- | --- |
@@ -49,3 +49,9 @@ Assign every cue a delivery note from its function in the scene. Ask who hears i
 | Shout or call across noise | Give the actor a real reason to project. Preserve consonants and breath without clipping |
 
 Review an order, a warning, and a normal line side by side before rendering a full mission. A shouted cue should still sound urgent after leveling; if it sounds like quiet speech played louder, change the performance direction. Keep force and timing distinct from gain.
+
+## Dry audio for native routing
+
+For native `kbTell`, supply a single clean, dry OGG and let Arma apply the selected channel. Keep call signs and words such as “over” and “out” in the spoken transcript. In the recording directions, ask for clean close-miked speech with a concise delivery. Explicitly exclude radio EQ, static, squelch, beeps, and distortion. Apply channel effects to a separate asset only when the project uses a scripted route that requires it.
+
+Audition the exported OGG outside Arma, including the onset, sign-off, and tail. Baked-in radio effects may survive a correct transcript and loudness check. If the source has a removable click or burst isolated from speech, trim it and recheck the export. For effects embedded in the voice, request a clean retake using the same approved performer under the provider's review rules. Update timing and regenerate any `.lip` sidecar when replacing the audio. If the source sounds dry, compare native playback close to the actual speaking unit and from farther away to locate the effect. When listening is unavailable, record that this check remains pending.
