@@ -53,9 +53,9 @@ Treat a rejected take as `needs-repair` until it passes review or a concrete blo
 ### Recover a cue from existing recordings
 
 1. Review the original take and other approved recordings of the same character, including earlier episodes with a verified matching voice. Use only source audio the project is authorized to edit. Follow the provider's block instructions for any new submission.
-2. If the mission maker authorizes a shorter or different spoken line, prefer a continuous excerpt that works in the current scene. When joining excerpts, cut at clean word boundaries and give the joins short fades. Preserve story facts, who is speaking to whom, and the intended response. Keep any detail omitted from the voice in the original caption when the mission maker requests that caption.
+2. Prefer the original words. If the mission maker authorizes minor changes, keep them local to a word or short phrase and preserve the speaker's intent, facts and response. For a substantial rewrite, get approval for the new line and update its subtitle to match the audio. When joining excerpts, cut at clean word boundaries and give the joins short fades.
 3. Review the edited file as a new asset. Recognition timestamps are approximate, especially for short lines. Check the final clip for missing consonants, extra words and audible joins. Use transcription to flag problems and listen in context when available. Verify level and duration, regenerate lip sync from the export, and check the surrounding cue timing and dependent actions.
-4. Keep a private record of the target cue, source cue IDs and cut ranges. Put the on-screen caption in `text` and the approved edited wording in `spoken_text` so the delivery report shows exactly where voice and caption differ.
+4. Keep a private record of the target cue, source cue IDs and cut ranges. Put the on-screen caption in `text` and edited wording in `spoken_text`. If the caption changed, also keep its prior wording in `original_text`. Report every wording change with the cue, character, original wording and final wording. For a cue still awaiting a viable take, report the correction attempted and the concrete blocker.
 
 ### Speaker consistency
 

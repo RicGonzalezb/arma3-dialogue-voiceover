@@ -33,12 +33,13 @@ def report_delivery(mission, cues, require_lips=False):
         if status != "voiced":
             result["errors"].append({**entry, "error": f"unknown or unresolved status: {status}"})
             continue
-        if "spoken_text" in cue:
-            spoken_text = cue["spoken_text"]
-            if not isinstance(spoken_text, str) or not spoken_text.strip():
-                result["errors"].append({**entry, "error": "spoken_text must be a non-empty string"})
-                continue
-            entry["spoken_text"] = spoken_text
+        optional_text = {key: cue[key] for key in ("original_text", "spoken_text") if key in cue}
+        invalid = next((key for key, value in optional_text.items()
+                        if not isinstance(value, str) or not value.strip()), None)
+        if invalid:
+            result["errors"].append({**entry, "error": f"{invalid} must be a non-empty string"})
+            continue
+        entry.update(optional_text)
         asset = cue.get("audio", "").replace("\\", "/")
         audio = mission / asset
         if Path(asset).is_absolute() or not audio.resolve().is_relative_to(mission.resolve()) or audio.suffix.lower() != ".ogg":

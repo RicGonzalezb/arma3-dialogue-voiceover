@@ -54,7 +54,11 @@ class DeliveryTests(unittest.TestCase):
                 {"id": "one", "status": "voiced", "audio": "guide.ogg",
                  "text": "Keep this route clear until the others arrive.", "spoken_text": "Keep this route clear."},
                 {"id": "two", "status": "voiced", "audio": "guide.ogg", "spoken_text": " "},
+                {"id": "three", "status": "voiced", "audio": "guide.ogg",
+                 "original_text": "We should take a break here.", "text": "Let's rest here.", "spoken_text": "Let's rest here."},
             ])
             self.assertEqual(report["voiced"][0]["text"], "Keep this route clear until the others arrive.")
             self.assertEqual(report["voiced"][0]["spoken_text"], "Keep this route clear.")
+            self.assertEqual(report["voiced"][1]["original_text"], "We should take a break here.")
+            self.assertEqual(report["voiced"][1]["text"], report["voiced"][1]["spoken_text"])
             self.assertEqual(report["errors"][0]["error"], "spoken_text must be a non-empty string")
