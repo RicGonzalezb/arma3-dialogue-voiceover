@@ -17,6 +17,20 @@ If the mission maker requests twice the audio amplitude, add approximately 6 dB 
 
 For a project with a loudness floor, use `--minimum-lufs` and keep the value with the project settings. Give a quiet take an exception only when the cue sheet explicitly calls for a whisper or subdued delivery. `--allow-quiet` accepts one relative filename per use. Apply it to both exports of the cue if applicable. Do not infer whispers from a low source level or from punctuation. Quiet exceptions still have to pass the peak, silence, and decode checks.
 
+## Check for slow speech and excess silence
+
+Run the pace audit on the exported OGGs with the cue manifest or delivery report. The report uses `spoken_text` when a cue has an approved adaptation.
+
+    python scripts/audit_pace.py path/to/mission path/to/delivery-report.json
+
+The output includes overall words per minute, estimated words per minute after removing detected quiet intervals, and the intervals in seconds. Defaults flag speech under 130 estimated active words per minute for lines with at least three words, internal pauses of at least 1.2 s, and trailing silence of at least 0.55 s. Adjust these values with `--minimum-wpm`, `--pause-limit`, and `--tail-limit` after comparing with a scene the mission maker approved. The word count is most useful for languages that separate words with spaces. Intentionally slow delivery, pauses and detection errors can all trigger a finding. Review each flagged cue in context. The audit exits nonzero when it finds a cue to review.
+
+- If active speech is already brisk, trim only excess quiet. Preserve the pause's function, keep room for consonants and breaths, and cut or join copies at quiet points. For example, a 2 s hesitation in an urgent line can often be shortened while leaving a clear beat.
+- If the articulation itself is slow, try speeding up the working copy by a modest amount using pitch-preserving tempo. Compare with the same speaker's neighboring lines. If pronunciation or acting becomes unnatural, use a new performance when possible.
+- Recheck transcription, level and decoded peak on the edited OGG. Regenerate its `.lip` and update the playback duration. Review nearby trigger timings and dependent transitions if the change leaves a gap or causes overlap.
+
+    ffmpeg -n -i cue.ogg -af atempo=1.12 -ac 1 -c:a libvorbis -q:a 5 cue-faster.ogg
+
 ## Voice gate
 
 For Sudetenland, the mission maker requested adult male voices for all roles. A female-sounding or childlike take in that campaign is a blocking defect, including short replies and interjections. Other projects may have different casts, so follow their explicit requirements.

@@ -8,7 +8,7 @@ A platform-independent workflow, reusable agent skill, and standalone dialogue s
 | [Saving generated audio](skills/arma3-dialogue-voiceover/references/audio-transfer.md) | Diagnose transfer failures and recover completed takes and expired links |
 | [Speech tools and policy](docs/speech-tools.md) | Sound tools used in the pilot, voice continuity, and safe handling of unavailable or blocked requests |
 | [Playback and PBO checks](skills/arma3-dialogue-voiceover/references/playback.md) | Relative paths, local and radio playback, timing, and silent-dialogue diagnosis |
-| [Mix and performance](skills/arma3-dialogue-voiceover/references/mix-and-performance.md) | Reference-based loudness audit, in-game listening, and acting direction for orders and warnings |
+| [Mix and performance](skills/arma3-dialogue-voiceover/references/mix-and-performance.md) | Loudness and pace audits, pitch-preserving corrections, and acting direction |
 | [Field notes from a real campaign](docs/campaign-field-notes.md) | What failed in practice and what fixed it |
 | [Fictional radio check](examples/radio-check.Altis/README.md) | A local line followed by a remote reply |
 
