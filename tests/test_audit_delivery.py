@@ -45,3 +45,16 @@ class DeliveryTests(unittest.TestCase):
             self.assertEqual(report["voiced"], [])
             self.assertEqual(report["caption_only"], [])
             self.assertEqual(report["errors"][0]["error"], "replacement or repair required: Wrong words")
+
+    def test_reports_the_spoken_adaptation_separately_from_the_caption(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "guide.ogg").write_bytes(b"OggS")
+            report = audit.report_delivery(root, [
+                {"id": "one", "status": "voiced", "audio": "guide.ogg",
+                 "text": "Keep this route clear until the others arrive.", "spoken_text": "Keep this route clear."},
+                {"id": "two", "status": "voiced", "audio": "guide.ogg", "spoken_text": " "},
+            ])
+            self.assertEqual(report["voiced"][0]["text"], "Keep this route clear until the others arrive.")
+            self.assertEqual(report["voiced"][0]["spoken_text"], "Keep this route clear.")
+            self.assertEqual(report["errors"][0]["error"], "spoken_text must be a non-empty string")

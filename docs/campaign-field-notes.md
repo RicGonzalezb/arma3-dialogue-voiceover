@@ -17,6 +17,12 @@ The workflow originated in an existing single-player campaign packaged as an Arm
 
 In a later episode, the local JavaScript transfer host failed at startup and the download links had gone stale. Looking up the original receipts in Sound history supplied fresh links. Passing the metadata privately to Sound's local save helper recovered all 25 original WAVs and their matching continuation files. The lost cue mapping was rebuilt from the transcriptions. Review found one nearly silent original and one with extra words at the start. A retake with the same voice handled the silence, and trimming plus a fresh transcript check fixed the other. See [Recover a completed batch](../skills/arma3-dialogue-voiceover/references/audio-transfer.md#recover-a-completed-batch).
 
+## Completing cues with approved excerpts
+
+In two later episodes, 16 cues remained caption-only after generation was blocked. The authors recovered all 16 by editing recordings already available for the same characters. Some cues needed several clean excerpts or a shorter spoken line. The subtitles retained the full original dialogue, including location details omitted from some edits. The delivery reports recorded the actual spoken wording beside the caption.
+
+The edits used the current trigger and speaker bindings. The final checks covered the new native playback calls, OGG and lip-sync pairs, dialogue coverage and playback levels. These were checks on the editable mission files. An in-game pass is still needed to judge joins, speaker continuity and channel changes. See [Recover a cue from existing recordings](../skills/arma3-dialogue-voiceover/references/audio-transfer.md#recover-a-cue-from-existing-recordings).
+
 ## Pilot checklist for another mission
 
 - Inventory the first scene and identify its speakers, branch conditions, repeatability, and any game-state changes attached to the cue.

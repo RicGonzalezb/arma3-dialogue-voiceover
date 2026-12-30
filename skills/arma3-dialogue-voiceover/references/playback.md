@@ -63,6 +63,8 @@ Check the unpacked tree and the actual PBO, since a file can be present in one a
 
 ## Lines inside actions
 
+When repairing an already edited mission, find the live cue by its existing playback ID, or match its caption, speaker and trigger condition together. Source line numbers can shift after a previous edit. Preserve embedded actions, then rescan the edited cue and its neighboring triggers to check timing and caption coverage.
+
 Dialogue can live in a hold action's or other interaction's expression, such as a `value = "..."` entry in SQM, not only in a trigger's `onActivation`. Inventory both ends: the line at action start and the line at completion. When the same expression changes game state, for example `setDamage`, follow what that change fires. A completion line can still be playing when a trigger chain started by its own state change begins. Compare the clip duration with the first delay of that chain and push the whole chain if needed, keeping its internal spacing. Check separately what happens when a player runs two actions back to back.
 
 ## Captions and lip sync
